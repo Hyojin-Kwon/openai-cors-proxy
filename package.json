@@ -1,0 +1,13 @@
+{
+  "name": "openai-cors-proxy",
+  "version": "1.0.0",
+  "description": "Figma 플러그인용 OpenAI/GenAI Gateway CORS 프록시",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "cors": "^2.8.5"
+  }
+}
