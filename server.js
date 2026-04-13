@@ -26,7 +26,7 @@ app.get("/", (req, res) => {
 });
 
 // API 프록시
-app.post(["/v1/chat/completions", "/chat/completions"], async (req, res) => {
+app.post(["/", "/v1/chat/completions", "/chat/completions"], async (req, res) => {
   // 목적지: OpenAI API (sk-svcacct- 키는 OpenAI 직접 인증)
   const targetEndpoint = "https://us.api.openai.com/v1/chat/completions";
 
