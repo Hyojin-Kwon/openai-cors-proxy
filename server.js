@@ -27,8 +27,8 @@ app.get("/", (req, res) => {
 
 // API 프록시
 app.post(["/", "/v1/chat/completions", "/chat/completions"], async (req, res) => {
-  // 목적지: OpenAI API (sk-svcacct- 키는 OpenAI 직접 인증)
-  const targetEndpoint = "https://us.api.openai.com/v1/chat/completions";
+  // 목적지: GenAI Gateway (사내 → 사내 통신, Egress 제한 없음)
+  const targetEndpoint = "https://genai-gateway.flava-cloud.com/v1/chat/completions";
 
   const authHeader = req.headers["authorization"];
   if (!authHeader) {
