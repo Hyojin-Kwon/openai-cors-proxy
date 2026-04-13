@@ -10,6 +10,9 @@
 //   Gateway URL: "http://localhost:3000"  (또는 배포된 서버 URL)
 //   PAT 토큰: 사내 발급 키
 
+// 사내 인증서(EureCA) 신뢰 문제 우회
+process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
+
 const express = require("express");
 const cors = require("cors");
 
@@ -28,7 +31,7 @@ app.get("/", (req, res) => {
 // API 프록시
 app.post(["/", "/v1/chat/completions", "/chat/completions"], async (req, res) => {
   // 목적지: GenAI Gateway (사내 → 사내 통신, Egress 제한 없음)
-  const targetEndpoint = "https://genai-gateway.flava-cloud.com/v1/chat/completions";
+  const targetEndpoint = "https://genai-gateway.flava-cloud-dev.com/v1/chat/completions";
 
   const authHeader = req.headers["authorization"];
   if (!authHeader) {
@@ -67,12 +70,14 @@ app.post(["/", "/v1/chat/completions", "/chat/completions"], async (req, res) =>
     res.status(response.status).json(data);
   } catch (err) {
     console.error("[Proxy Error]", err.message);
-    res.status(502).json({ error: { message: "프록시 오류: " + err.message } });
+    console.error("[Proxy Error Stack]", err.stack);
+    console.error("[Proxy Error Cause]", err.cause);
+    res.status(502).json({ error: { message: "프록시 오류: " + err.message + " | cause: " + (err.cause || "none") } });
   }
 });
 
 app.listen(PORT, () => {
   console.log(`\n✅ CORS Proxy 실행 중: http://localhost:${PORT}`);
-  console.log(`📡 중계 대상: GenAI Gateway (genai-gateway.flava-cloud.com)`);
+  console.log(`📡 중계 대상: GenAI Gateway Dev (genai-gateway.flava-cloud-dev.com)`);
   console.log(`\n플러그인 설정에서 Gateway URL을 http://localhost:${PORT} 로 설정하세요\n`);
 });
